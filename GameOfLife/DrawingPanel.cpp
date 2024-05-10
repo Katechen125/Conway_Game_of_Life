@@ -3,10 +3,10 @@
 #include "wx/dcbuffer.h"
 #include "wx/graphics.h"
 
-DrawingPanel::DrawingPanel(wxFrame* parent) :wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(200, 200))
+DrawingPanel::DrawingPanel(wxFrame* parent) :wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(20, 30))
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
-	/*SetDoubleBuffered(true);*/
+	SetDoubleBuffered(true);
 	this->Bind(wxEVT_PAINT, &DrawingPanel::OnPaint, this);
 }
 
@@ -26,14 +26,21 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	contextPtr->SetPen(*wxBLACK);
 	contextPtr->SetBrush(*wxWHITE);
 
+	wxSize window = GetSize();
+	int WidthPanel = window.GetWidth();
+	int HeightPanel = window.GetHeight();
+
+	int cellWidth = WidthPanel / gridSize;
+	int cellHeight = HeightPanel / gridSize;
+
 	for (int i = 0; i < gridSize; i++)
 	{
 		for (int j = 0; j < gridSize; j++)
 		{
-			wxDouble x = i * 10;
-			wxDouble y = j * 10;
-			contextPtr->DrawRectangle(x, y, 10, 10);
+			int x = i * cellWidth;
+			int y = j * cellHeight;
+			contextPtr->DrawRectangle(x, y, cellWidth, cellHeight);
 		}
 	}
-	
+
 }
