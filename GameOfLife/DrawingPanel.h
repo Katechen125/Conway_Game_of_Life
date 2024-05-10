@@ -8,5 +8,7 @@ public:
 	~DrawingPanel();
 	void OnPaint(wxPaintEvent& paint);
 	
+private:
+	const int gridSize = 15;
 };
 
