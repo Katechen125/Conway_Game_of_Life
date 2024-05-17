@@ -3,7 +3,7 @@
 #include "wx/dcbuffer.h"
 #include "wx/graphics.h"
 
-DrawingPanel::DrawingPanel(wxFrame* parent) :wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(20, 30))
+DrawingPanel::DrawingPanel(wxFrame* parent) :wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30))
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 	SetDoubleBuffered(true);
@@ -43,4 +43,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 		}
 	}
 
+}
+
+void DrawingPanel::SettingSize(wxSize& _size)
+{
+	wxPanel::SetSize(_size);
+	
 }

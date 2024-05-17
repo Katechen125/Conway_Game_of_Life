@@ -9,11 +9,12 @@ public:
 
 	~MainWindow();
 
+
+
 private:
 
 	DrawingPanel* panelPtr;
-
-
+	void OnSizeChange(wxSizeEvent&);
 
 };
 

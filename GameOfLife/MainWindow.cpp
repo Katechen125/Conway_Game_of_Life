@@ -1,11 +1,24 @@
 #include "MainWindow.h"
 
-MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(20, 30))
+MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(30, 30))
 {
 	panelPtr = new DrawingPanel(this);
+	this->Bind(wxEVT_SIZE, &MainWindow::OnSizeChange, this);
 }
 
 MainWindow::~MainWindow()
 {
 	
 }
+
+void MainWindow::OnSizeChange(wxSizeEvent& _event)
+{
+	wxSize newSize = _event.GetSize();
+
+	SetSize(newSize);
+
+	_event.Skip();
+
+	Refresh();
+}
+
