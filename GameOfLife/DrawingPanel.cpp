@@ -3,11 +3,12 @@
 #include "wx/dcbuffer.h"
 #include "wx/graphics.h"
 
-DrawingPanel::DrawingPanel(wxFrame* parent) :wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30))
+DrawingPanel::DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 	SetDoubleBuffered(true);
 	this->Bind(wxEVT_PAINT, &DrawingPanel::OnPaint, this);
+	this->Bind(wxEVT_LEFT_UP, &DrawingPanel::OnMouseUp, this);
 }
 
 DrawingPanel::~DrawingPanel()
@@ -17,6 +18,38 @@ DrawingPanel::~DrawingPanel()
 void DrawingPanel::SetGridSize(int newSize)
 {
 	gridSize = newSize;
+}
+
+void DrawingPanel::OnMouseUp(wxMouseEvent& click)
+{
+	int PositionX = click.GetX();
+	int PositionY = click.GetY();
+
+	wxSize grid = GetSize();
+
+	int WidthPanel = grid.GetWidth();
+	int HeightPanel = grid.GetHeight();
+
+	int cellWidth = WidthPanel / gridSize;
+	int cellHeight = HeightPanel / gridSize;
+
+	int row = PositionX / cellWidth;
+	int column = PositionY / cellHeight;
+
+	
+	if (GameBoardRef[row][column]==true)
+	{
+		GameBoardRef[row][column] == !true;
+	}
+
+	else if (GameBoardRef[row][column] == false)
+	{
+		GameBoardRef[row][column] == true;
+	}
+	
+
+	Refresh();
+
 }
 
 void DrawingPanel::OnPaint(wxPaintEvent& paint)
