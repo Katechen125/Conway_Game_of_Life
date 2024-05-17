@@ -13,6 +13,8 @@ public:
 	std::vector<std::vector<bool>>& GameBoardRef;
 	void OnMouseUp(wxMouseEvent& click);
 
+	wxDECLARE_EVENT_TABLE();
+
 private:
 	int gridSize = 15;
 };

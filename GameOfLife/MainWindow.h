@@ -12,6 +12,10 @@ public:
 	int gridSize = 15;
 	DrawingPanel* panelPtr;
 
+	wxDECLARE_EVENT_TABLE();
+
+	
+
 private:
 
 	std::vector<std::vector<bool>> GameBoard;

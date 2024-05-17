@@ -3,12 +3,20 @@
 #include "wx/dcbuffer.h"
 #include "wx/graphics.h"
 
+
+wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
+EVT_PAINT(DrawingPanel::OnPaint)
+wxEND_EVENT_TABLE()
+
+wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
+EVT_LEFT_UP(DrawingPanel::OnMouseUp)
+wxEND_EVENT_TABLE()
+
 DrawingPanel::DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 	SetDoubleBuffered(true);
-	this->Bind(wxEVT_PAINT, &DrawingPanel::OnPaint, this);
-	this->Bind(wxEVT_LEFT_UP, &DrawingPanel::OnMouseUp, this);
+
 }
 
 DrawingPanel::~DrawingPanel()
@@ -52,6 +60,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 
 }
 
+
 void DrawingPanel::OnPaint(wxPaintEvent& paint)
 {
 	wxAutoBufferedPaintDC dc(this);
@@ -62,7 +71,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	if (!contextPtr) { return; }
 
 	contextPtr->SetPen(*wxBLACK);
-	
+
 	wxSize window = GetSize();
 	int WidthPanel = window.GetWidth();
 	int HeightPanel = window.GetHeight();
@@ -77,7 +86,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 			int x = i * cellWidth;
 			int y = j * cellHeight;
 
-			if (GameBoardRef[i][j]==true)
+			if (GameBoardRef[i][j] == true)
 			{
 				contextPtr->SetBrush(*wxLIGHT_GREY);
 			}
