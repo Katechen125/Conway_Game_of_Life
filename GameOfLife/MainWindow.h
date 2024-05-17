@@ -12,9 +12,15 @@ public:
 	int gridSize = 15;
 	DrawingPanel* panelPtr;
 
+	int generation = 0;
+	int livingCells = 0;
+
+	wxStatusBar* Status;
+
+	void UpdateStatusBar();
+
 	wxDECLARE_EVENT_TABLE();
 
-	
 
 private:
 

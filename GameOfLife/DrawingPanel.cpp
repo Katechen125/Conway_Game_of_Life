@@ -6,9 +6,6 @@
 
 wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
 EVT_PAINT(DrawingPanel::OnPaint)
-wxEND_EVENT_TABLE()
-
-wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
 EVT_LEFT_UP(DrawingPanel::OnMouseUp)
 wxEND_EVENT_TABLE()
 
@@ -104,7 +101,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 
 void DrawingPanel::SettingSize(wxSize& _size)
 {
-	wxPanel::SetSize(_size);
+	SetSize(_size);
 
 }
 

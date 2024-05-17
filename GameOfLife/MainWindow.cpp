@@ -2,15 +2,28 @@
 
 
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
-  EVT_SIZE(MainWindow::OnSizeChange)
+EVT_SIZE(MainWindow::OnSizeChange)
 wxEND_EVENT_TABLE()
 
+void MainWindow::UpdateStatusBar()
+{
+	wxString text;
+	wxString text2;
+	text = "Generation: " + std::to_string(generation);
+	text2 = "Living Cells Count: " + std::to_string(livingCells);
+	Status->SetFieldsCount(2);
+	Status->SetStatusText(wxString::Format(text), 0);
+	Status->SetStatusText(wxString::Format(text2), 1);
 
+}
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(30, 30)), GameBoard(GameBoard)
 {
+	Status = CreateStatusBar();
+	UpdateStatusBar();
 	DrawingPanel* panelPtr = new DrawingPanel(this, GameBoard);
 	MainWindow::InitializeGrid(gridSize);
+	this->Layout();
 }
 
 
@@ -19,11 +32,16 @@ MainWindow::~MainWindow()
 
 }
 
+
 void MainWindow::OnSizeChange(wxSizeEvent& _event)
 {
 	wxSize newSize = _event.GetSize();
 
-	SetSize(newSize);
+	if (panelPtr != nullptr)
+	{
+		panelPtr->SettingSize(newSize);
+
+	}
 
 	_event.Skip();
 
