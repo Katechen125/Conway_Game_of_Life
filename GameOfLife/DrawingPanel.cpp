@@ -14,6 +14,11 @@ DrawingPanel::~DrawingPanel()
 {
 }
 
+void DrawingPanel::SetGridSize(int newSize)
+{
+	gridSize = newSize;
+}
+
 void DrawingPanel::OnPaint(wxPaintEvent& paint)
 {
 	wxAutoBufferedPaintDC dc(this);
@@ -48,5 +53,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 void DrawingPanel::SettingSize(wxSize& _size)
 {
 	wxPanel::SetSize(_size);
-	
+
 }
+
+

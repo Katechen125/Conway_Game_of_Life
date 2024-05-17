@@ -4,11 +4,12 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 {
 	panelPtr = new DrawingPanel(this);
 	this->Bind(wxEVT_SIZE, &MainWindow::OnSizeChange, this);
+	MainWindow::InitializeGrid();
 }
 
 MainWindow::~MainWindow()
 {
-	
+
 }
 
 void MainWindow::OnSizeChange(wxSizeEvent& _event)
@@ -20,5 +21,17 @@ void MainWindow::OnSizeChange(wxSizeEvent& _event)
 	_event.Skip();
 
 	Refresh();
+}
+
+void MainWindow::InitializeGrid()
+{
+
+	panelPtr->SetGridSize(gridSize);
+	GameBoard.resize(gridSize);
+
+	for (auto& vector : GameBoard)
+	{
+		vector.resize(gridSize);
+	}
 }
 
