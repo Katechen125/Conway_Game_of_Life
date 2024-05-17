@@ -18,6 +18,7 @@ DrawingPanel::~DrawingPanel()
 void DrawingPanel::SetGridSize(int newSize)
 {
 	gridSize = newSize;
+
 }
 
 void DrawingPanel::OnMouseUp(wxMouseEvent& click)
@@ -36,17 +37,16 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 	int row = PositionX / cellWidth;
 	int column = PositionY / cellHeight;
 
-	
-	if (GameBoardRef[row][column]==true)
+
+	if (GameBoardRef[row][column])
 	{
-		GameBoardRef[row][column] == !true;
+		GameBoardRef[row][column] = false;
 	}
 
-	else if (GameBoardRef[row][column] == false)
+	else
 	{
-		GameBoardRef[row][column] == true;
+		GameBoardRef[row][column] = true;
 	}
-	
 
 	Refresh();
 
@@ -62,8 +62,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	if (!contextPtr) { return; }
 
 	contextPtr->SetPen(*wxBLACK);
-	contextPtr->SetBrush(*wxWHITE);
-
+	
 	wxSize window = GetSize();
 	int WidthPanel = window.GetWidth();
 	int HeightPanel = window.GetHeight();
@@ -77,6 +76,17 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 		{
 			int x = i * cellWidth;
 			int y = j * cellHeight;
+
+			if (GameBoardRef[i][j]==true)
+			{
+				contextPtr->SetBrush(*wxLIGHT_GREY);
+			}
+
+			else
+			{
+				contextPtr->SetBrush(*wxWHITE);
+			}
+
 			contextPtr->DrawRectangle(x, y, cellWidth, cellHeight);
 		}
 	}

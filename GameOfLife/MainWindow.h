@@ -8,14 +8,14 @@ public:
 
 	MainWindow();
 	~MainWindow();
-
+	void InitializeGrid(int gridSize);
 	int gridSize = 15;
+	DrawingPanel* panelPtr;
 
 private:
 
-	DrawingPanel* panelPtr;
-	std::vector<std::vector<bool>>& GameBoardRef;
+	std::vector<std::vector<bool>> GameBoard;
 	void OnSizeChange(wxSizeEvent&);
-	void InitializeGrid();
+
 };
 

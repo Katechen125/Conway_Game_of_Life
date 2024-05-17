@@ -1,10 +1,10 @@
 #include "MainWindow.h"
 
-MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(30, 30))
+MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(30, 30)), GameBoard(GameBoard)
 {
-	panelPtr = new DrawingPanel(this, GameBoardRef);
+	DrawingPanel* panelPtr = new DrawingPanel(this, GameBoard);
 	this->Bind(wxEVT_SIZE, &MainWindow::OnSizeChange, this);
-	MainWindow::InitializeGrid();
+	MainWindow::InitializeGrid(gridSize);
 }
 
 
@@ -24,15 +24,14 @@ void MainWindow::OnSizeChange(wxSizeEvent& _event)
 	Refresh();
 }
 
-void MainWindow::InitializeGrid()
+void MainWindow::InitializeGrid(int gridSize)
 {
+	GameBoard.resize(gridSize);
 
-	panelPtr->SetGridSize(gridSize);
-	GameBoardRef.resize(gridSize);
-
-	for (auto& vector : GameBoardRef)
+	for (auto& vector : GameBoard)
 	{
 		vector.resize(gridSize);
 	}
+
 }
 

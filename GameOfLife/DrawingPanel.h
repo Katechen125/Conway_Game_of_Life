@@ -10,7 +10,7 @@ public:
 	void OnPaint(wxPaintEvent& paint);
 	void SettingSize(wxSize& _size);
 	void SetGridSize(int newSize);
-	const std::vector<std::vector<bool>>& GameBoardRef;
+	std::vector<std::vector<bool>>& GameBoardRef;
 	void OnMouseUp(wxMouseEvent& click);
 
 private:
