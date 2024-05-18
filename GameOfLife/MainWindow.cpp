@@ -52,6 +52,33 @@ void MainWindow::OnPlayButton(wxCommandEvent& event)
 {
 }
 
+int MainWindow::NeighborCount(int row, int column)
+{
+	int neighbor = 0;
+
+	for (int i = -1; i <= 1; ++i)
+	{
+		for (int j = -1; j<= 1; j++)
+		{
+			if (i == 0 && j == 0) 
+			{
+				continue;
+			}
+			
+           int neighborRow = row + i;
+		
+		   int neighborColumn = column + j;
+
+		   if (neighbor >= 0 && neighbor < gridSize && neighborColumn >= 0 && neighborColumn < gridSize) {};
+		   if (GameBoard[neighborColumn][neighborRow] == 1)
+		   {
+			   neighbor++;
+		   }
+		}
+	}
+	return neighbor;
+}
+
 void MainWindow::OnSizeChange(wxSizeEvent& _event)
 {
 	wxSize newSize = _event.GetSize();

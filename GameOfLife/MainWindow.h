@@ -23,6 +23,8 @@ public:
 
 	void OnPlayButton(wxCommandEvent& event);
 
+	int NeighborCount(int row, int column);
+
 	wxDECLARE_EVENT_TABLE();
 
 
