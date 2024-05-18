@@ -19,6 +19,10 @@ public:
 
 	void UpdateStatusBar();
 
+	wxToolBar* toolBar;
+
+	void OnPlayButton(wxCommandEvent& event);
+
 	wxDECLARE_EVENT_TABLE();
 
 
