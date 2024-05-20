@@ -8,6 +8,9 @@
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
 EVT_SIZE(MainWindow::OnSizeChange)
 EVT_MENU(12000, MainWindow::OnPlayButton)
+EVT_MENU(24180, MainWindow::PauseButton)
+EVT_MENU(28172, MainWindow::NextButton)
+EVT_MENU(22044, MainWindow::TrashButton)
 wxEND_EVENT_TABLE()
 
 
@@ -24,8 +27,8 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	toolBar->AddTool(22044, "Trash", trashIcon);
 	toolBar->Realize();
 	Status = CreateStatusBar();
-	UpdateStatusBar();
-	DrawingPanel* panelPtr = new DrawingPanel(this, GameBoard);
+	UpdateStatusBar(livingCells);
+	panelPtr = new DrawingPanel(this, GameBoard);
 	MainWindow::InitializeGrid(gridSize);
 	this->Layout();
 }
@@ -37,15 +40,15 @@ MainWindow::~MainWindow()
 }
 
 
-void MainWindow::UpdateStatusBar()
+void MainWindow::UpdateStatusBar(int livingCells)
 {
 	wxString text;
 	wxString text2;
 	text = "Generation: " + std::to_string(generation);
-	text2 = "Living Cells Count: " + std::to_string(livingCells);
+	text2 = "Living Cells Count: %d";
 	Status->SetFieldsCount(2);
 	Status->SetStatusText(wxString::Format(text), 0);
-	Status->SetStatusText(wxString::Format(text2), 1);
+	Status->SetStatusText(wxString::Format(text2, livingCells), 1);
 }
 
 void MainWindow::OnPlayButton(wxCommandEvent& event)
@@ -58,25 +61,102 @@ int MainWindow::NeighborCount(int row, int column)
 
 	for (int i = -1; i <= 1; ++i)
 	{
-		for (int j = -1; j<= 1; j++)
+		for (int j = -1; j <= 1; j++)
 		{
-			if (i == 0 && j == 0) 
+			if (i == 0 && j == 0)
 			{
 				continue;
 			}
-			
-           int neighborRow = row + i;
-		
-		   int neighborColumn = column + j;
 
-		   if (neighbor >= 0 && neighbor < gridSize && neighborColumn >= 0 && neighborColumn < gridSize) {};
-		   if (GameBoard[neighborColumn][neighborRow] == 1)
-		   {
-			   neighbor++;
-		   }
+			int neighborRow = row + i;
+
+			int neighborColumn = column + j;
+
+			if (neighborRow >= 0 && neighborRow < gridSize && neighborColumn >= 0 && neighborColumn < gridSize)
+			{
+				if(GameBoard[neighborRow][neighborColumn])
+				neighbor++;
+			}
+
 		}
 	}
 	return neighbor;
+}
+
+void MainWindow::RunNextGeneration()
+{
+	std::vector<std::vector<bool>> Sandbox(gridSize, std::vector<bool>(gridSize, false));
+
+	livingCells = 0;
+
+	for (int i = 0; i < gridSize; i++)
+	{
+		for (int j = 0; j < gridSize; j++)
+		{
+			int neighborCount = NeighborCount(i, j);
+			bool nextState = false;
+			if (GameBoard[i][j])
+			{
+				if (neighborCount == 2 || neighborCount == 3)
+				{
+					nextState = true;
+					
+				}
+			}
+
+			else
+			{
+				if (neighborCount == 3)
+				{
+					nextState = true;
+					
+				}
+			}
+
+
+			Sandbox[i][j] = nextState;
+			
+		}
+	}
+
+	GameBoard.swap(Sandbox);
+
+	for (int i = 0; i < gridSize; i++)
+	{
+		for (int j = 0; j < gridSize; j++)
+		{
+			livingCells += GameBoard[i][j] ? 1 : 0;
+		}
+	}
+	++generation;
+	UpdateStatusBar(livingCells);
+	panelPtr->Refresh();
+}
+
+
+void MainWindow::NextButton(wxCommandEvent& event)
+{
+	RunNextGeneration();
+}
+
+void MainWindow::PauseButton(wxCommandEvent& event)
+{
+}
+
+void MainWindow::TrashButton(wxCommandEvent& event)
+{
+	for (int i = 0; i < gridSize; i++)
+	{
+		for (int j = 0; j < gridSize; j++)
+		{
+			GameBoard[i][j] = false;
+		}
+	}
+
+	generation = 0;
+	UpdateStatusBar(0);
+	panelPtr->Refresh();
+
 }
 
 void MainWindow::OnSizeChange(wxSizeEvent& _event)
@@ -91,7 +171,7 @@ void MainWindow::OnSizeChange(wxSizeEvent& _event)
 
 	_event.Skip();
 
-	Refresh();
+
 }
 
 void MainWindow::InitializeGrid(int gridSize)
@@ -100,7 +180,7 @@ void MainWindow::InitializeGrid(int gridSize)
 
 	for (auto& vector : GameBoard)
 	{
-		vector.resize(gridSize);
+		vector.resize(gridSize, false);
 	}
 
 }

@@ -17,17 +17,25 @@ public:
 
 	wxStatusBar* Status;
 
-	void UpdateStatusBar();
+	void UpdateStatusBar(int livingCells);
 
 	wxToolBar* toolBar;
 
 	void OnPlayButton(wxCommandEvent& event);
 
+	void NextButton(wxCommandEvent& event);
+
+	void PauseButton(wxCommandEvent& event);
+
+	void TrashButton(wxCommandEvent& event);
+
 	int NeighborCount(int row, int column);
+
+	void RunNextGeneration();	
 
 	wxDECLARE_EVENT_TABLE();
 
-
+	
 private:
 
 	std::vector<std::vector<bool>> GameBoard;
