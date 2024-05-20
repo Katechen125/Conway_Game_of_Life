@@ -33,6 +33,12 @@ public:
 
 	void RunNextGeneration();	
 
+	wxTimer* time;
+
+	void RunningTime(wxTimerEvent& timing);
+
+	int miliSeconds = 50;
+
 	wxDECLARE_EVENT_TABLE();
 
 	

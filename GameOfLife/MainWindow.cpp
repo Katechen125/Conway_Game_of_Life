@@ -11,11 +11,14 @@ EVT_MENU(12000, MainWindow::OnPlayButton)
 EVT_MENU(24180, MainWindow::PauseButton)
 EVT_MENU(28172, MainWindow::NextButton)
 EVT_MENU(22044, MainWindow::TrashButton)
+EVT_TIMER(242005, MainWindow::RunningTime)
 wxEND_EVENT_TABLE()
 
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(30, 30)), GameBoard(GameBoard)
 {
+	time = new wxTimer(this, 242005);
+
 	toolBar = CreateToolBar();
 	wxBitmap playIcon(play_xpm);
 	wxBitmap pauseIcon(pause_xpm);
@@ -26,8 +29,10 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	toolBar->AddTool(28172, "Next", nextIcon);
 	toolBar->AddTool(22044, "Trash", trashIcon);
 	toolBar->Realize();
+
 	Status = CreateStatusBar();
 	UpdateStatusBar(livingCells);
+
 	panelPtr = new DrawingPanel(this, GameBoard);
 	MainWindow::InitializeGrid(gridSize);
 	this->Layout();
@@ -51,9 +56,7 @@ void MainWindow::UpdateStatusBar(int livingCells)
 	Status->SetStatusText(wxString::Format(text2, livingCells), 1);
 }
 
-void MainWindow::OnPlayButton(wxCommandEvent& event)
-{
-}
+
 
 int MainWindow::NeighborCount(int row, int column)
 {
@@ -133,14 +136,25 @@ void MainWindow::RunNextGeneration()
 	panelPtr->Refresh();
 }
 
+void MainWindow::RunningTime(wxTimerEvent& timing)
+{
+	RunNextGeneration();
+}
+
 
 void MainWindow::NextButton(wxCommandEvent& event)
 {
 	RunNextGeneration();
 }
 
+void MainWindow::OnPlayButton(wxCommandEvent& event)
+{
+	time->Start(miliSeconds);
+}
+
 void MainWindow::PauseButton(wxCommandEvent& event)
 {
+	time->Stop();
 }
 
 void MainWindow::TrashButton(wxCommandEvent& event)
