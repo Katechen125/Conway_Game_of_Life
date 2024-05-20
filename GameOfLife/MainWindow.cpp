@@ -143,21 +143,7 @@ void MainWindow::PauseButton(wxCommandEvent& event)
 {
 }
 
-void MainWindow::TrashButton(wxCommandEvent& event)
-{
-	for (int i = 0; i < gridSize; i++)
-	{
-		for (int j = 0; j < gridSize; j++)
-		{
-			GameBoard[i][j] = false;
-		}
-	}
 
-	generation = 0;
-	UpdateStatusBar(0);
-	panelPtr->Refresh();
-
-}
 
 void MainWindow::OnSizeChange(wxSizeEvent& _event)
 {
