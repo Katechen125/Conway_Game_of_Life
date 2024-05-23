@@ -1,6 +1,7 @@
 #pragma once
 #include "wx/wx.h"
 #include <vector>
+#include "Settings.h"
 class DrawingPanel :public wxPanel
 {
 public:
@@ -13,9 +14,12 @@ public:
 	std::vector<std::vector<bool>>& GameBoardRef;
 	void OnMouseUp(wxMouseEvent& click);
 
+
+	Settings* customPanel;
+	void SetSettings(Settings* custom);
+
 	wxDECLARE_EVENT_TABLE();
 
-private:
-	int gridSize = 15;
+
 };
 

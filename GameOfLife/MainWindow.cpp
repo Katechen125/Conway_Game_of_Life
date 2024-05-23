@@ -34,7 +34,7 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	UpdateStatusBar(livingCells);
 
 	panelPtr = new DrawingPanel(this, GameBoard);
-	MainWindow::InitializeGrid(gridSize);
+	MainWindow::InitializeGrid(custom.gridSize);
 	this->Layout();
 }
 
@@ -75,7 +75,7 @@ int MainWindow::NeighborCount(int row, int column)
 
 			int neighborColumn = column + j;
 
-			if (neighborRow >= 0 && neighborRow < gridSize && neighborColumn >= 0 && neighborColumn < gridSize)
+			if (neighborRow >= 0 && neighborRow < custom.gridSize && neighborColumn >= 0 && neighborColumn < custom.gridSize)
 			{
 				if(GameBoard[neighborRow][neighborColumn])
 				neighbor++;
@@ -88,13 +88,13 @@ int MainWindow::NeighborCount(int row, int column)
 
 void MainWindow::RunNextGeneration()
 {
-	std::vector<std::vector<bool>> Sandbox(gridSize, std::vector<bool>(gridSize, false));
+	std::vector<std::vector<bool>> Sandbox(custom.gridSize, std::vector<bool>(custom.gridSize, false));
 
 	livingCells = 0;
 
-	for (int i = 0; i < gridSize; i++)
+	for (int i = 0; i < custom.gridSize; i++)
 	{
-		for (int j = 0; j < gridSize; j++)
+		for (int j = 0; j < custom.gridSize; j++)
 		{
 			int neighborCount = NeighborCount(i, j);
 			bool nextState = false;
@@ -124,9 +124,9 @@ void MainWindow::RunNextGeneration()
 
 	GameBoard.swap(Sandbox);
 
-	for (int i = 0; i < gridSize; i++)
+	for (int i = 0; i < custom.gridSize; i++)
 	{
-		for (int j = 0; j < gridSize; j++)
+		for (int j = 0; j < custom.gridSize; j++)
 		{
 			livingCells += GameBoard[i][j] ? 1 : 0;
 		}
@@ -149,7 +149,7 @@ void MainWindow::NextButton(wxCommandEvent& event)
 
 void MainWindow::OnPlayButton(wxCommandEvent& event)
 {
-	time->Start(miliSeconds);
+	time->Start(custom.miliSeconds);
 }
 
 void MainWindow::PauseButton(wxCommandEvent& event)
@@ -159,9 +159,9 @@ void MainWindow::PauseButton(wxCommandEvent& event)
 
 void MainWindow::TrashButton(wxCommandEvent& event)
 {
-	for (int i = 0; i < gridSize; i++)
+	for (int i = 0; i < custom.gridSize; i++)
 	{
-		for (int j = 0; j < gridSize; j++)
+		for (int j = 0; j < custom.gridSize; j++)
 		{
 			GameBoard[i][j] = false;
 		}

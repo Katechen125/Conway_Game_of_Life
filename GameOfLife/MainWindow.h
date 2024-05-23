@@ -1,6 +1,7 @@
 #pragma once
 #include "wx/wx.h"
 #include "DrawingPanel.h"
+#include "Settings.h"
 #include <vector>
 class MainWindow :public wxFrame
 {
@@ -9,7 +10,7 @@ public:
 	MainWindow();
 	~MainWindow();
 	void InitializeGrid(int gridSize);
-	int gridSize = 15;
+	
 	DrawingPanel* panelPtr;
 
 	int generation = 0;
@@ -37,7 +38,8 @@ public:
 
 	void RunningTime(wxTimerEvent& timing);
 
-	int miliSeconds = 50;
+
+	Settings custom;
 
 	wxDECLARE_EVENT_TABLE();
 
