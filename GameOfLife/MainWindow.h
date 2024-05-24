@@ -38,8 +38,11 @@ public:
 
 	void RunningTime(wxTimerEvent& timing);
 
-
 	Settings custom;
+
+	wxMenuBar* menuBar;
+
+	wxMenu* options;
 
 	wxDECLARE_EVENT_TABLE();
 

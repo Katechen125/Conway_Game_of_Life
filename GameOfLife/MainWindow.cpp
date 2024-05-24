@@ -35,6 +35,12 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 
 	panelPtr = new DrawingPanel(this, GameBoard);
 	MainWindow::InitializeGrid(custom.gridSize);
+
+	menuBar = new wxMenuBar;
+	SetMenuBar(menuBar);
+	options = new wxMenu;
+	options->Append()
+
 	this->Layout();
 }
 
