@@ -1,5 +1,6 @@
 #pragma once
 #include "wx/wx.h" 
+#include <fstream>
 
 struct  Settings
 {
@@ -34,6 +35,20 @@ public:
 	void SetGridSize(int newSize)
 	{
 		gridSize = newSize;
+	}
+
+	void LoadData()
+	{
+		std::ifstream file("settings.bin", std::ios::binary | std::ios::in);
+		file.read((char*)this, sizeof(Settings));
+		file.close();
+	}
+
+	void SaveData()
+	{
+		std::ofstream file("settings.bin", std::ios::out | std::ios::binary);
+		file.write((char*)this, sizeof(Settings));
+		file.close();
 	}
 
 };
