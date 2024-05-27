@@ -19,6 +19,8 @@ wxEND_EVENT_TABLE()
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(30, 30)), GameBoard(GameBoard)
 {
+	custom.LoadData();
+	
 	time = new wxTimer(this, 242005);
 	customSettings = new Configuration(this, custom);
 
@@ -162,6 +164,8 @@ void MainWindow::OpenSettings(wxCommandEvent& event)
 		InitializeGrid(custom.gridSize);
 	    panelPtr->Refresh();
 	}
+
+	custom.SaveData();
 }
 
 
