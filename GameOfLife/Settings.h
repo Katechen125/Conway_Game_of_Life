@@ -15,7 +15,8 @@ public:
 	
 	int gridSize = 15;
 	int miliSeconds = 50;
-
+	bool Neighborcount = false;
+	
 
 	wxColor GetLivingColor() const
 	{

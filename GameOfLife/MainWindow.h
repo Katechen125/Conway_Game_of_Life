@@ -48,6 +48,11 @@ public:
 
 	std::vector<std::vector<bool>> GameBoard;
 
+	std::vector<std::vector<int>> _Neighbors;
+
+	void OnShowNeighborCount(wxCommandEvent& event);
+
+
 private:
 
 	

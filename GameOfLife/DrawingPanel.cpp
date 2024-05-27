@@ -11,7 +11,7 @@ wxEND_EVENT_TABLE()
 
 
 
-DrawingPanel::DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard, Settings& customPanel) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard), customPanelRef(customPanel)
+DrawingPanel::DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard, Settings& customPanel, std::vector<std::vector<int>>& Neighbor) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard), customPanelRef(customPanel), NeighborRef(Neighbor)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 	SetDoubleBuffered(true);
@@ -80,6 +80,9 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	int cellWidth = WidthPanel / customPanelRef.gridSize;
 	int cellHeight = HeightPanel / customPanelRef.gridSize;
 
+
+	contextPtr->SetFont(wxFontInfo(10), *wxRED);
+
 	for (int i = 0; i < customPanelRef.gridSize; i++)
 	{
 		for (int j = 0; j < customPanelRef.gridSize; j++)
@@ -98,6 +101,12 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 			}
 
 			contextPtr->DrawRectangle(x, y, cellWidth, cellHeight);
+
+			wxString cellText = std::to_string(NeighborRef[i][j]);
+			double textWidth, textHeight;
+			contextPtr->GetTextExtent(cellText, &textWidth, &textHeight);
+
+			contextPtr->DrawText(cellText, x + cellWidth / 2 - textWidth / 2, y + cellHeight / 2 - textHeight / 2);
 		}
 	}
 
