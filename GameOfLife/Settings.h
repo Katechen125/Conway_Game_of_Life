@@ -6,20 +6,34 @@ struct  Settings
 
 public:
 
-	unsigned int livingCellColour[4] = { 128, 128, 128, 255 };
+	unsigned int livingCellRed= 128;
+	unsigned int livingCellGreen = 128;
+	unsigned int livingCellBlue = 128;
+	unsigned int livingCellAlpha = 255 ;
 	unsigned int deadCellColour[4] = { 255,255, 255, 255 };
+	
 	int gridSize = 15;
 	int miliSeconds = 50;
 
 
-	wxColor GetColourL() const
+	wxColor GetLivingColor() const
 	{
-		return(livingCellColour[0], livingCellColour[1], livingCellColour[2], livingCellColour[3]);
+		wxColor newColor(livingCellRed,livingCellGreen,livingCellBlue,livingCellAlpha);
+		return newColor;
+	
 	}
 
-	wxColor GetColourD() const
+	void SetLivingColor(wxColor newColor) 
 	{
-		return(deadCellColour[0], deadCellColour[1], deadCellColour[2], deadCellColour[3]);
+		livingCellRed = newColor.GetRed();
+		livingCellGreen = newColor.GetGreen();
+		livingCellBlue = newColor.GetBlue();
+		livingCellAlpha = newColor.GetAlpha();
+	}
+
+	void SetGridSize(int newSize)
+	{
+		gridSize = newSize;
 	}
 
 };

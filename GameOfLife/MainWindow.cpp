@@ -5,12 +5,14 @@
 #include "trash.xpm"
 
 
+
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
 EVT_SIZE(MainWindow::OnSizeChange)
 EVT_MENU(12000, MainWindow::OnPlayButton)
 EVT_MENU(24180, MainWindow::PauseButton)
 EVT_MENU(28172, MainWindow::NextButton)
 EVT_MENU(22044, MainWindow::TrashButton)
+EVT_MENU(12001, MainWindow::OpenSettings)
 EVT_TIMER(242005, MainWindow::RunningTime)
 wxEND_EVENT_TABLE()
 
@@ -18,6 +20,7 @@ wxEND_EVENT_TABLE()
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(30, 30)), GameBoard(GameBoard)
 {
 	time = new wxTimer(this, 242005);
+	customSettings = new Configuration(this, custom);
 
 	toolBar = CreateToolBar();
 	wxBitmap playIcon(play_xpm);
@@ -33,13 +36,16 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	Status = CreateStatusBar();
 	UpdateStatusBar(livingCells);
 
-	panelPtr = new DrawingPanel(this, GameBoard);
+	panelPtr = new DrawingPanel(this, GameBoard, custom);
 	MainWindow::InitializeGrid(custom.gridSize);
 
-	menuBar = new wxMenuBar;
+	wxMenuBar* menuBar = new wxMenuBar;
 	SetMenuBar(menuBar);
-	options = new wxMenu;
-	options->Append()
+	wxMenu* options = new wxMenu;
+	//options->Append(wxID_OPEN);
+	//options->Append(wxID_SAVE);
+	options->Append(12001, " Grid and Colour ");
+	menuBar->Append(options, " Options ");
 
 	this->Layout();
 }
@@ -83,8 +89,8 @@ int MainWindow::NeighborCount(int row, int column)
 
 			if (neighborRow >= 0 && neighborRow < custom.gridSize && neighborColumn >= 0 && neighborColumn < custom.gridSize)
 			{
-				if(GameBoard[neighborRow][neighborColumn])
-				neighbor++;
+				if (GameBoard[neighborRow][neighborColumn])
+					neighbor++;
 			}
 
 		}
@@ -109,7 +115,7 @@ void MainWindow::RunNextGeneration()
 				if (neighborCount == 2 || neighborCount == 3)
 				{
 					nextState = true;
-					
+
 				}
 			}
 
@@ -118,13 +124,13 @@ void MainWindow::RunNextGeneration()
 				if (neighborCount == 3)
 				{
 					nextState = true;
-					
+
 				}
 			}
 
 
 			Sandbox[i][j] = nextState;
-			
+
 		}
 	}
 
@@ -145,6 +151,17 @@ void MainWindow::RunNextGeneration()
 void MainWindow::RunningTime(wxTimerEvent& timing)
 {
 	RunNextGeneration();
+}
+
+void MainWindow::OpenSettings(wxCommandEvent& event)
+{
+	customSettings->ShowModal();
+
+	if (customSettings->ShowModal() == wxID_OK)
+	{
+		InitializeGrid(custom.gridSize);
+	    panelPtr->Refresh();
+	}
 }
 
 

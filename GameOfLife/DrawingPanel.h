@@ -6,7 +6,7 @@ class DrawingPanel :public wxPanel
 {
 public:
 
-	DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard);
+	DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard, Settings& customPanel);
 	~DrawingPanel();
 	void OnPaint(wxPaintEvent& paint);
 	void SettingSize(wxSize& _size);
@@ -15,10 +15,12 @@ public:
 	void OnMouseUp(wxMouseEvent& click);
 
 
-	Settings* customPanel;
-	void SetSettings(Settings* custom);
-
+	Settings& customPanelRef;
+	
 	wxDECLARE_EVENT_TABLE();
+
+
+	
 
 
 };

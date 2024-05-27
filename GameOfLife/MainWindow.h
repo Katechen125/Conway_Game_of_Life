@@ -3,6 +3,8 @@
 #include "DrawingPanel.h"
 #include "Settings.h"
 #include <vector>
+#include "Configuration.h"
+
 class MainWindow :public wxFrame
 {
 public:
@@ -12,6 +14,8 @@ public:
 	void InitializeGrid(int gridSize);
 	
 	DrawingPanel* panelPtr;
+	Configuration* customSettings;
+    Settings custom;
 
 	int generation = 0;
 	int livingCells = 0;
@@ -38,18 +42,15 @@ public:
 
 	void RunningTime(wxTimerEvent& timing);
 
-	Settings custom;
-
-	wxMenuBar* menuBar;
-
-	wxMenu* options;
+	void OpenSettings(wxCommandEvent& event);
 
 	wxDECLARE_EVENT_TABLE();
 
-	
+	std::vector<std::vector<bool>> GameBoard;
+
 private:
 
-	std::vector<std::vector<bool>> GameBoard;
+	
 	void OnSizeChange(wxSizeEvent&);
 
 };

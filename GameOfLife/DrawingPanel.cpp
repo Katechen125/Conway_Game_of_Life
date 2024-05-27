@@ -11,11 +11,10 @@ wxEND_EVENT_TABLE()
 
 
 
-DrawingPanel::DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard)
+DrawingPanel::DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard, Settings& customPanel) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard), customPanelRef(customPanel)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 	SetDoubleBuffered(true);
-	customPanel = new Settings;
 
 }
 
@@ -25,7 +24,7 @@ DrawingPanel::~DrawingPanel()
 
 void DrawingPanel::SetGridSize(int newSize)
 {
-	customPanel->gridSize = newSize;
+	customPanelRef.gridSize = newSize;
 
 }
 
@@ -40,8 +39,8 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 	int HeightPanel = grid.GetHeight();
 
 
-	int cellWidth = WidthPanel / customPanel->gridSize;
-	int cellHeight = HeightPanel / customPanel->gridSize;
+	int cellWidth = WidthPanel / customPanelRef.gridSize;
+	int cellHeight = HeightPanel / customPanelRef.gridSize;
 
 	int row = PositionX / cellWidth;
 	int column = PositionY / cellHeight;
@@ -61,11 +60,6 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 
 }
 
-void DrawingPanel::SetSettings(Settings* custom)
-{
-	customPanel = custom;
-}
-
 
 void DrawingPanel::OnPaint(wxPaintEvent& paint)
 {
@@ -83,19 +77,19 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	int HeightPanel = window.GetHeight();
 
 
-	int cellWidth = WidthPanel / customPanel->gridSize;
-	int cellHeight = HeightPanel / customPanel->gridSize;
+	int cellWidth = WidthPanel / customPanelRef.gridSize;
+	int cellHeight = HeightPanel / customPanelRef.gridSize;
 
-	for (int i = 0; i < customPanel->gridSize; i++)
+	for (int i = 0; i < customPanelRef.gridSize; i++)
 	{
-		for (int j = 0; j < customPanel->gridSize; j++)
+		for (int j = 0; j < customPanelRef.gridSize; j++)
 		{
 			int x = i * cellWidth;
 			int y = j * cellHeight;
 
 			if (GameBoardRef[i][j] == true)
 			{
-				contextPtr->SetBrush(*wxLIGHT_GREY);
+				contextPtr->SetBrush(customPanelRef.GetLivingColor());
 			}
 
 			else
