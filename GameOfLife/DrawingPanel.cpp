@@ -106,7 +106,13 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 			double textWidth, textHeight;
 			contextPtr->GetTextExtent(cellText, &textWidth, &textHeight);
 
-			contextPtr->DrawText(cellText, x + cellWidth / 2 - textWidth / 2, y + cellHeight / 2 - textHeight / 2);
+
+			if (customPanelRef.Neighborcount==true) 
+			
+			{
+				contextPtr->DrawText(cellText, x + cellWidth / 2 - textWidth / 2, y + cellHeight / 2 - textHeight / 2);
+			}
+			
 		}
 	}
 

@@ -3,6 +3,8 @@
 #include "pause.xpm"
 #include "next.xpm"
 #include "trash.xpm"
+#include <random>
+#include "wx/numdlg.h"
 
 
 
@@ -14,6 +16,8 @@ EVT_MENU(28172, MainWindow::NextButton)
 EVT_MENU(22044, MainWindow::TrashButton)
 EVT_MENU(12001, MainWindow::OpenSettings)
 EVT_MENU(18031, MainWindow::OnShowNeighborCount)
+EVT_MENU(20000, MainWindow::OnRandomize)
+EVT_MENU(20017, MainWindow::OnRandomizeWithSeed)
 EVT_TIMER(24200, MainWindow::RunningTime)
 wxEND_EVENT_TABLE()
 
@@ -21,8 +25,8 @@ wxEND_EVENT_TABLE()
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(0, 0), wxSize(30, 30)), GameBoard(GameBoard)
 {
 	custom.LoadData();
-	
-	time = new wxTimer(this, 24200);
+
+	times = new wxTimer(this, 24200);
 	customSettings = new Configuration(this, custom);
 
 	toolBar = CreateToolBar();
@@ -46,14 +50,17 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	SetMenuBar(menuBar);
 	wxMenu* options = new wxMenu;
 	options->Append(12001, " Grid and Colour ");
+	options->Append(20000, " Randomize ");
+	options->Append(20017, " Randomize with Seed");
 	menuBar->Append(options, " Options ");
 
 	wxMenu* view = new wxMenu;
-	wxMenuItem* item = new wxMenuItem(view,18031," Show Neighbor Count","", wxITEM_CHECK);
-	view->Append(item);
+	item = new wxMenuItem(view, 18031, " Show Neighbor Count", "", wxITEM_CHECK);
 	item->SetCheckable(true);
-	menuBar->Append(view, " View ");
+    view->Append(item);
 
+	menuBar->Append(view, " View ");
+	
 
 	this->Layout();
 }
@@ -118,7 +125,7 @@ void MainWindow::RunNextGeneration()
 		for (int j = 0; j < custom.gridSize; j++)
 		{
 			int neighborCount = NeighborCount(i, j);
-			
+
 			bool nextState = false;
 			if (GameBoard[i][j])
 			{
@@ -181,7 +188,7 @@ void MainWindow::OpenSettings(wxCommandEvent& event)
 	if (customSettings->ShowModal() == wxID_OK)
 	{
 		InitializeGrid(custom.gridSize);
-	    panelPtr->Refresh();
+		panelPtr->Refresh();
 	}
 
 	custom.SaveData();
@@ -195,12 +202,12 @@ void MainWindow::NextButton(wxCommandEvent& event)
 
 void MainWindow::OnPlayButton(wxCommandEvent& event)
 {
-	time->Start(custom.miliSeconds);
+	times->Start(custom.miliSeconds);
 }
 
 void MainWindow::PauseButton(wxCommandEvent& event)
 {
-	time->Stop();
+	times->Stop();
 }
 
 void MainWindow::TrashButton(wxCommandEvent& event)
@@ -220,12 +227,49 @@ void MainWindow::TrashButton(wxCommandEvent& event)
 
 }
 
-void MainWindow::OnShowNeighborCount(wxCommandEvent& event)
+
+
+void MainWindow::OnRandomize(wxCommandEvent& event)
 {
-	bool isChecked = event.IsChecked();
-	custom.Neighborcount = isChecked;
+	RandomizeGrid(NULL);
 	panelPtr->Refresh();
 }
+
+void MainWindow::OnRandomizeWithSeed(wxCommandEvent& event)
+{
+	int seed = wxGetNumberFromUser(" Enter seed for random grid (0 - "+ std::to_string(LONG_MAX) + "):", " Randomize with Seed: ", " ", 0, 0, LONG_MAX);
+	RandomizeGrid(seed);
+	panelPtr->Refresh();
+}
+
+void MainWindow::RandomizeGrid(int seed)
+{
+	srand(seed);
+
+	for (int i = 0; i < custom.gridSize; i++)
+	{
+		for (int j = 0; j < custom.gridSize; j++)
+		{
+			int num = rand();
+			if (num % 2 == 0)
+			{
+				GameBoard[i][j] = true;
+			}
+
+			else
+			{
+				GameBoard[i][j] = false;
+			}
+		}
+	}
+
+}
+
+void MainWindow::OnShowNeighborCount(wxCommandEvent& event)
+{
+	custom.Neighborcount = event.IsChecked();
+}
+
 
 void MainWindow::OnSizeChange(wxSizeEvent& _event)
 {

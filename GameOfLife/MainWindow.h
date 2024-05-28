@@ -38,7 +38,7 @@ public:
 
 	void RunNextGeneration();	
 
-	wxTimer* time;
+	wxTimer* times;
 
 	void RunningTime(wxTimerEvent& timing);
 
@@ -49,6 +49,15 @@ public:
 	std::vector<std::vector<bool>> GameBoard;
 
 	std::vector<std::vector<int>> _Neighbors;
+
+	wxMenuItem* item;
+
+
+	void OnRandomize(wxCommandEvent& event);
+
+	void OnRandomizeWithSeed(wxCommandEvent& event);
+
+	void RandomizeGrid(int seed);
 
 	void OnShowNeighborCount(wxCommandEvent& event);
 
