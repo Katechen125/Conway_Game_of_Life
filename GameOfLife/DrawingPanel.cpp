@@ -102,17 +102,15 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 
 			contextPtr->DrawRectangle(x, y, cellWidth, cellHeight);
 
-			wxString cellText = std::to_string(NeighborRef[i][j]);
-			double textWidth, textHeight;
-			contextPtr->GetTextExtent(cellText, &textWidth, &textHeight);
-
-
-			if (customPanelRef.Neighborcount==true) 
-			
+			if (customPanelRef.Neighborcount)
 			{
+				wxString cellText = std::to_string(NeighborRef[i][j]);
+				double textWidth, textHeight;
+				contextPtr->GetTextExtent(cellText, &textWidth, &textHeight);
+
 				contextPtr->DrawText(cellText, x + cellWidth / 2 - textWidth / 2, y + cellHeight / 2 - textHeight / 2);
 			}
-			
+
 		}
 	}
 

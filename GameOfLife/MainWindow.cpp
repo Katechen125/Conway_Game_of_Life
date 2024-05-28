@@ -268,6 +268,7 @@ void MainWindow::RandomizeGrid(int seed)
 void MainWindow::OnShowNeighborCount(wxCommandEvent& event)
 {
 	custom.Neighborcount = event.IsChecked();
+
 }
 
 
