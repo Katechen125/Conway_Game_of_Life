@@ -60,7 +60,6 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
     view->Append(item);
 
 	menuBar->Append(view, " View ");
-	
 
 	this->Layout();
 }
@@ -160,6 +159,7 @@ void MainWindow::RunNextGeneration()
 		{
 			int neighborCount = NeighborCount(i, j);
 			_Neighbors[i][j] = neighborCount;
+			
 		}
 	}
 

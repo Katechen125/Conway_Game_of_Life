@@ -104,6 +104,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 
 			if (customPanelRef.Neighborcount)
 			{
+				if (NeighborRef[i][j]==0)
+				{
+					continue;
+				}
 				wxString cellText = std::to_string(NeighborRef[i][j]);
 				double textWidth, textHeight;
 				contextPtr->GetTextExtent(cellText, &textWidth, &textHeight);
