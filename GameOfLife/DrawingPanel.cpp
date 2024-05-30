@@ -118,6 +118,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 		}
 	}
 
+	delete contextPtr;
 }
 
 void DrawingPanel::SettingSize(wxSize& _size)

@@ -52,6 +52,7 @@ public:
 
 	wxMenuItem* item;
 
+	wxString filename;
 
 	void OnRandomize(wxCommandEvent& event);
 
@@ -60,6 +61,16 @@ public:
 	void RandomizeGrid(int seed);
 
 	void OnShowNeighborCount(wxCommandEvent& event);
+
+	void OpenFile(wxCommandEvent& event);
+
+	void NormalSave(wxCommandEvent& event);
+	
+	void SaveAs(wxCommandEvent& event);
+
+	void Exit(wxCommandEvent& event);
+
+	void New(wxCommandEvent& event);
 
 
 private:
