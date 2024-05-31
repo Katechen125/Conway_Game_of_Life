@@ -11,13 +11,16 @@ public:
 	unsigned int livingCellGreen = 128;
 	unsigned int livingCellBlue = 128;
 	unsigned int livingCellAlpha = 255 ;
-	unsigned int deadCellColour[4] = { 255,255, 255, 255 };
+	unsigned int deadCellColourRed = 255;
+	unsigned int deadCellColourGreen = 255;
+	unsigned int deadCellColourBlue = 255;
+	unsigned int deadCellColourAlpha = 255;
 	
 	int gridSize = 15;
 	int miliSeconds = 50;
 	bool Neighborcount = false;
+	bool _finite = true;
 	
-
 	wxColor GetLivingColor() const
 	{
 		wxColor newColor(livingCellRed,livingCellGreen,livingCellBlue,livingCellAlpha);
@@ -36,6 +39,25 @@ public:
 	void SetGridSize(int newSize)
 	{
 		gridSize = newSize;
+	}
+
+	void SetTime(int newTime)
+	{
+		miliSeconds = newTime;
+	}
+
+	void SetdeadCellcolour(wxColor newColor)
+	{
+		deadCellColourRed = newColor.GetRed();
+		deadCellColourGreen = newColor.GetGreen();
+		deadCellColourBlue = newColor.GetBlue();
+		deadCellColourAlpha = newColor.GetAlpha();
+	}
+
+    wxColor GetDeadColor() const
+	{
+		wxColor newColor(deadCellColourRed, deadCellColourGreen, deadCellColourBlue, deadCellColourAlpha);
+		return newColor;
 	}
 
 	void LoadData()

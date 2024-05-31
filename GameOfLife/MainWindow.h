@@ -12,19 +12,9 @@ public:
 	MainWindow();
 	~MainWindow();
 	void InitializeGrid(int gridSize);
-	
-	DrawingPanel* panelPtr;
-	Configuration* customSettings;
-    Settings custom;
-
-	int generation = 0;
-	int livingCells = 0;
-
-	wxStatusBar* Status;
 
 	void UpdateStatusBar(int livingCells);
 
-	wxToolBar* toolBar;
 
 	void OnPlayButton(wxCommandEvent& event);
 
@@ -36,23 +26,11 @@ public:
 
 	int NeighborCount(int row, int column);
 
-	void RunNextGeneration();	
-
-	wxTimer* times;
+	void RunNextGeneration();
 
 	void RunningTime(wxTimerEvent& timing);
 
 	void OpenSettings(wxCommandEvent& event);
-
-	wxDECLARE_EVENT_TABLE();
-
-	std::vector<std::vector<bool>> GameBoard;
-
-	std::vector<std::vector<int>> _Neighbors;
-
-	wxMenuItem* item;
-
-	wxString filename;
 
 	void OnRandomize(wxCommandEvent& event);
 
@@ -65,18 +43,51 @@ public:
 	void OpenFile(wxCommandEvent& event);
 
 	void NormalSave(wxCommandEvent& event);
-	
+
 	void SaveAs(wxCommandEvent& event);
 
 	void Exit(wxCommandEvent& event);
 
 	void New(wxCommandEvent& event);
 
+	void Finite(wxCommandEvent& event);
+
+	void Torodial(wxCommandEvent& event);
+
+	void OnSizeChange(wxSizeEvent&);
+
+	void RefreshItems();
+
+
+	wxDECLARE_EVENT_TABLE();
+
 
 private:
 
-	
-	void OnSizeChange(wxSizeEvent&);
+
+	wxTimer* times;
+
+	std::vector<std::vector<bool>> GameBoard;
+
+	std::vector<std::vector<int>> _Neighbors;
+
+	wxMenuItem* item;
+
+	wxString filename;
+
+	wxToolBar* toolBar;
+
+	DrawingPanel* panelPtr;
+	Configuration* customSettings;
+	Settings custom;
+
+	int generation = 0;
+	int livingCells = 0;
+
+	wxStatusBar* Status;
+
+	wxMenuItem* finite;
+	wxMenuItem* toroidal;
 
 };
 

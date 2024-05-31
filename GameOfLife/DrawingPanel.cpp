@@ -37,14 +37,26 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 
 	int WidthPanel = grid.GetWidth();
 	int HeightPanel = grid.GetHeight();
+	
+	int cellWidth = 0;
+	int cellHeight = 0;
 
+	if (customPanelRef.gridSize > 0)
+	{
+		cellWidth = WidthPanel / customPanelRef.gridSize;
+		cellHeight = HeightPanel / customPanelRef.gridSize;
+	}
+	
+	int row = 0;
+	int column = 0;
 
-	int cellWidth = WidthPanel / customPanelRef.gridSize;
-	int cellHeight = HeightPanel / customPanelRef.gridSize;
+	if (cellWidth > 0 && cellHeight > 0)
+	{
+		row = PositionX / cellWidth;
+		column = PositionY / cellHeight;
 
-	int row = PositionX / cellWidth;
-	int column = PositionY / cellHeight;
-
+	}
+	
 
 	if (GameBoardRef[row][column])
 	{
@@ -76,10 +88,14 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	int WidthPanel = window.GetWidth();
 	int HeightPanel = window.GetHeight();
 
+	int cellWidth = 0;
+	int cellHeight = 0;
 
-	int cellWidth = WidthPanel / customPanelRef.gridSize;
-	int cellHeight = HeightPanel / customPanelRef.gridSize;
-
+	if (customPanelRef.gridSize > 0)
+	{
+		cellWidth = WidthPanel / customPanelRef.gridSize;
+		cellHeight = HeightPanel / customPanelRef.gridSize;
+	}
 
 	contextPtr->SetFont(wxFontInfo(10), *wxRED);
 
@@ -97,14 +113,14 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 
 			else
 			{
-				contextPtr->SetBrush(*wxWHITE);
+				contextPtr->SetBrush(customPanelRef.GetDeadColor());
 			}
 
 			contextPtr->DrawRectangle(x, y, cellWidth, cellHeight);
 
 			if (customPanelRef.Neighborcount)
 			{
-				if (NeighborRef[i][j]==0)
+				if (NeighborRef[i][j] == 0)
 				{
 					continue;
 				}

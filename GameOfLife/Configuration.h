@@ -12,7 +12,9 @@ public:
 private:
 	Settings& customPanelRef;
 	wxSpinCtrl* SizeSpin = nullptr;
+	wxSpinCtrl* TimeSpin = nullptr;
 	wxColourPickerCtrl* livingCellNewColor = nullptr;
+	wxColourPickerCtrl* deadCellColor = nullptr;
 
 	void OKButton(wxCommandEvent& command);
 	void CancelButton(wxCommandEvent& command);

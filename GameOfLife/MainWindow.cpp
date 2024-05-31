@@ -23,6 +23,8 @@ EVT_MENU(wxID_OPEN, MainWindow::OpenFile)
 EVT_MENU(wxID_SAVE, MainWindow::NormalSave)
 EVT_MENU(wxID_SAVEAS, MainWindow::SaveAs)
 EVT_MENU(wxID_EXIT, MainWindow::Exit)
+EVT_MENU(18850, MainWindow::Finite)
+EVT_MENU(18851, MainWindow::Torodial)
 EVT_TIMER(24200, MainWindow::RunningTime)
 wxEND_EVENT_TABLE()
 
@@ -49,21 +51,20 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	UpdateStatusBar(livingCells);
 
 	panelPtr = new DrawingPanel(this, GameBoard, custom, _Neighbors);
+
 	MainWindow::InitializeGrid(custom.gridSize);
 
 	wxMenuBar* menuBar = new wxMenuBar;
 	SetMenuBar(menuBar);
 	wxMenu* options = new wxMenu;
-	options->Append(12001, " Grid and Colour ");
-	options->Append(20000, " Randomize ");
-	options->Append(20017, " Randomize with Seed");
+	options->Append(12001, " Settings ");
 	menuBar->Append(options, " Options ");
 
-	wxMenu* view = new wxMenu;
-	item = new wxMenuItem(view, 18031, " Show Neighbor Count", "", wxITEM_CHECK);
-	item->SetCheckable(true);
-	view->Append(item);
-	menuBar->Append(view, " View ");
+	wxMenu* Randomize = new wxMenu();
+	Randomize->Append(20000, " Randomize (time) ");
+	Randomize->Append(20017, " Randomize with Seed");
+	menuBar->Append(Randomize, " Randomize ");
+
 
 	wxMenu* File = new wxMenu;
 	File->Append(wxID_NEW, " New ");
@@ -74,6 +75,20 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	File->Append(wxID_EXIT, " Exit ");
 	menuBar->Append(File, " File ");
 
+	wxMenu* view = new wxMenu;
+	item = new wxMenuItem(view, 18031, " Show Neighbor Count", "", wxITEM_CHECK);
+	item->SetCheckable(true);
+	view->Append(item);
+
+	finite = new wxMenuItem(view, 18850, " Finite ", "", wxITEM_CHECK);
+	finite->SetCheckable(true);
+	view->Append(finite);
+	toroidal = new wxMenuItem(view, 18851, " Torodial ", "", wxITEM_CHECK);
+	toroidal->SetCheckable(true);
+	view->Append(toroidal);
+	menuBar->Append(view, " View ");
+
+	RefreshItems();
 
 	this->Layout();
 }
@@ -111,16 +126,43 @@ int MainWindow::NeighborCount(int row, int column)
 			{
 				continue;
 			}
+			int neighborRow1 = row + i;
 
-			int neighborRow = row + i;
+			int neighborColumn1 = column + j;
 
-			int neighborColumn = column + j;
+			int neighborRow = (neighborRow1 + custom.gridSize) % custom.gridSize;
 
-			if (neighborRow >= 0 && neighborRow < custom.gridSize && neighborColumn >= 0 && neighborColumn < custom.gridSize)
+			int neighborColumn = (neighborColumn1 + custom.gridSize) % custom.gridSize;
+
+
+			if (custom._finite && (neighborRow1 >= 0 && neighborRow1 < custom.gridSize && neighborColumn1 >= 0 && neighborColumn1 < custom.gridSize))
 			{
 				if (GameBoard[neighborRow][neighborColumn])
+				{
 					neighbor++;
+				}
+
+				continue;
 			}
+
+			else 
+			{
+				if (!custom._finite)
+				{
+					neighborRow = (neighborRow1 + custom.gridSize) % custom.gridSize;
+
+					neighborColumn = (neighborColumn1 + custom.gridSize) % custom.gridSize;
+
+					if (GameBoard[neighborRow][neighborColumn])
+					{
+						neighbor++;
+					}
+
+				}
+
+			}
+
+			
 
 		}
 	}
@@ -363,6 +405,26 @@ void MainWindow::OnSizeChange(wxSizeEvent& _event)
 
 }
 
+void MainWindow::RefreshItems()
+{
+	finite->Check(custom._finite);
+	toroidal->Check(!custom._finite);
+
+	for (int i = 0; i < custom.gridSize; i++)
+	{
+		for (int j = 0; j < custom.gridSize; j++)
+		{
+			_Neighbors[i][j] = 0;
+			if (custom._finite != GameBoard[i][j])
+			{
+				GameBoard[i][j] = false;
+			}
+		}
+	}
+
+
+}
+
 void MainWindow::NormalSave(wxCommandEvent& event)
 {
 
@@ -408,7 +470,7 @@ void MainWindow::NormalSave(wxCommandEvent& event)
 
 
 	}
-	else 
+	else
 	{
 		SaveAs(event);
 	}
@@ -477,8 +539,26 @@ void MainWindow::New(wxCommandEvent& event)
 	filename.clear();
 	UpdateStatusBar(0);
 	panelPtr->Refresh();
-    event.Skip();
+	event.Skip();
 
+}
+
+void MainWindow::Finite(wxCommandEvent& event)
+{
+	custom._finite = true;
+	RefreshItems();
+
+
+	event.Skip();
+}
+
+void MainWindow::Torodial(wxCommandEvent& event)
+{
+	custom._finite = false;
+	RefreshItems();
+
+
+	event.Skip();
 }
 
 void MainWindow::InitializeGrid(int gridSize)
