@@ -25,6 +25,8 @@ EVT_MENU(wxID_SAVEAS, MainWindow::SaveAs)
 EVT_MENU(wxID_EXIT, MainWindow::Exit)
 EVT_MENU(18850, MainWindow::Finite)
 EVT_MENU(18851, MainWindow::Torodial)
+EVT_MENU(12002, MainWindow::ResetSettings)
+EVT_MENU(12141, MainWindow::Import)
 EVT_TIMER(24200, MainWindow::RunningTime)
 wxEND_EVENT_TABLE()
 
@@ -58,6 +60,7 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	SetMenuBar(menuBar);
 	wxMenu* options = new wxMenu;
 	options->Append(12001, " Settings ");
+	options->Append(12002, " Reset Settings ");
 	menuBar->Append(options, " Options ");
 
 	wxMenu* Randomize = new wxMenu();
@@ -71,6 +74,7 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	File->Append(wxID_OPEN, " Open ");
 	File->Append(wxID_SAVE, " Save ");
 	File->Append(wxID_SAVEAS, " Save As ");
+	File->Append(12141, " Import ");
 	File->AppendSeparator();
 	File->Append(wxID_EXIT, " Exit ");
 	menuBar->Append(File, " File ");
@@ -118,6 +122,11 @@ int MainWindow::NeighborCount(int row, int column)
 {
 	int neighbor = 0;
 
+	if (GameBoard.size() == 0)
+	{
+		return;
+	}
+
 	for (int i = -1; i <= 1; ++i)
 	{
 		for (int j = -1; j <= 1; j++)
@@ -145,7 +154,7 @@ int MainWindow::NeighborCount(int row, int column)
 				continue;
 			}
 
-			else 
+			else
 			{
 				if (!custom._finite)
 				{
@@ -162,7 +171,7 @@ int MainWindow::NeighborCount(int row, int column)
 
 			}
 
-			
+
 
 		}
 	}
@@ -172,8 +181,7 @@ int MainWindow::NeighborCount(int row, int column)
 void MainWindow::RunNextGeneration()
 {
 	std::vector<std::vector<bool>> Sandbox(custom.gridSize, std::vector<bool>(custom.gridSize, false));
-
-	livingCells = 0;
+;
 	Sandbox.resize(custom.gridSize);
 
 	for (int i = 0; i < custom.gridSize; i++)
@@ -208,26 +216,8 @@ void MainWindow::RunNextGeneration()
 	}
 
 	GameBoard.swap(Sandbox);
-
-
-	for (int i = 0; i < custom.gridSize; i++)
-	{
-		for (int j = 0; j < custom.gridSize; j++)
-		{
-			int neighborCount = NeighborCount(i, j);
-			_Neighbors[i][j] = neighborCount;
-
-		}
-	}
-
-	for (int i = 0; i < custom.gridSize; i++)
-	{
-		for (int j = 0; j < custom.gridSize; j++)
-		{
-			livingCells += GameBoard[i][j] ? 1 : 0;
-		}
-
-	}
+	CalculateNeighborCount();
+	CalculateLivingCells();
 	++generation;
 	UpdateStatusBar(livingCells);
 	panelPtr->Refresh();
@@ -422,6 +412,139 @@ void MainWindow::RefreshItems()
 		}
 	}
 
+	panelPtr->Refresh();
+}
+
+void MainWindow::ResetSettings(wxCommandEvent& event)
+{
+	custom.gridSize = 15;
+	custom.miliSeconds = 50;
+	custom._finite = true;
+	custom.Neighborcount = false;
+	custom.livingCellRed = 128;
+	custom.livingCellGreen = 128;
+	custom.livingCellBlue = 128;
+	custom.livingCellAlpha = 255;
+	custom.deadCellColourRed = 255;
+	custom.deadCellColourGreen = 255;
+	custom.deadCellColourBlue = 255;
+	custom.deadCellColourAlpha = 255;
+	custom.SaveData();
+
+	event.Skip();
+}
+
+void MainWindow::RefreshWindow()
+{
+
+	CalculateNeighborCount();
+	CalculateLivingCells();
+	UpdateStatusBar(livingCells);
+	Refresh();
+
+
+}
+
+void MainWindow::CalculateNeighborCount()
+{
+
+	if (_Neighbors.size() == 0) 
+	{
+		return;
+	}
+
+	for (int i = 0; i < custom.gridSize; i++)
+	{
+		for (int j = 0; j < custom.gridSize; j++)
+		{
+			_Neighbors[i][j] = NeighborCount(i,j);
+		}
+	}
+
+}
+
+void MainWindow::CalculateLivingCells()
+{
+	livingCells = 0;
+
+	if (GameBoard.size() == 0)
+	{
+		return;
+	}
+
+	for (int i = 0; i < custom.gridSize; i++)
+	{
+		for (int j = 0; j < custom.gridSize; j++)
+		{
+			if (GameBoard[i][j] == true)
+			{
+				livingCells++;
+			}
+		}
+	}
+
+
+}
+
+void MainWindow::Import(wxCommandEvent& event)
+{
+	wxFileDialog openFile(this, " Import cell file ", " ", " ", " *.cells ", wxFD_OPEN);
+
+	if (openFile.ShowModal() == wxID_CANCEL)
+	{
+		return;
+	}
+
+	for (size_t i = 0; i < GameBoard.size(); i++)
+	{
+		GameBoard[i].clear();
+		GameBoard[i].resize(0);
+	}
+
+	GameBoard.clear();
+	GameBoard.resize(0);
+
+	std::string buffer;
+	std::ifstream file;
+	int index = 0;
+	file.open((std::string)openFile.GetPath());
+	if (file.is_open())
+	{
+		while (!file.eof())
+		{
+			std::getline(file, buffer);
+			if (buffer.size() == 0)
+			{
+				break;
+			}
+			if (GameBoard.size() == 0)
+			{
+				GameBoard.resize(buffer.size());
+
+			}
+
+			GameBoard[index].resize(buffer.size());
+
+			for (size_t i = 0; i < buffer.size(); i++)
+			{
+				if (buffer[i] == '*')
+				{
+					GameBoard[index][i] = true;
+				}
+				else
+				{
+					GameBoard[index][i] = false;
+				}
+			}
+
+			index++;
+		}
+
+		file.close();
+
+		int maxWidth=
+	}
+	event.Skip();
 
 }
 

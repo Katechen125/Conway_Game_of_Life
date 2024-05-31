@@ -2,6 +2,7 @@
 #include "wx/wx.h" 
 #include "wx/dcbuffer.h"
 #include "wx/graphics.h"
+#include "MainWindow.h"
 
 
 wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
@@ -11,7 +12,7 @@ wxEND_EVENT_TABLE()
 
 
 
-DrawingPanel::DrawingPanel(wxFrame* parent, std::vector<std::vector<bool>>& GameBoard, Settings& customPanel, std::vector<std::vector<int>>& Neighbor) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard), customPanelRef(customPanel), NeighborRef(Neighbor)
+DrawingPanel::DrawingPanel(MainWindow* parent, std::vector<std::vector<bool>>& GameBoard, Settings& customPanel, std::vector<std::vector<int>>& Neighbor) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard), customPanelRef(customPanel), NeighborRef(Neighbor)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 	SetDoubleBuffered(true);
@@ -68,7 +69,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 		GameBoardRef[row][column] = true;
 	}
 
-	Refresh();
+	pParent->RefreshWindow();
 
 }
 

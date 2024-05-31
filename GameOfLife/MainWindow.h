@@ -10,11 +10,12 @@ class MainWindow :public wxFrame
 public:
 
 	MainWindow();
+
 	~MainWindow();
+
 	void InitializeGrid(int gridSize);
 
 	void UpdateStatusBar(int livingCells);
-
 
 	void OnPlayButton(wxCommandEvent& event);
 
@@ -58,6 +59,15 @@ public:
 
 	void RefreshItems();
 
+	void ResetSettings(wxCommandEvent& event);
+
+	void RefreshWindow();
+
+	void CalculateNeighborCount();
+
+    void CalculateLivingCells();
+
+	void Import(wxCommandEvent& event);
 
 	wxDECLARE_EVENT_TABLE();
 
