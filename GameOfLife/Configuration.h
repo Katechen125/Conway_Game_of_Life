@@ -15,6 +15,7 @@ private:
 	wxSpinCtrl* TimeSpin = nullptr;
 	wxColourPickerCtrl* livingCellNewColor = nullptr;
 	wxColourPickerCtrl* deadCellColor = nullptr;
+	wxWindow* pParent = nullptr;
 
 	void OKButton(wxCommandEvent& command);
 	void CancelButton(wxCommandEvent& command);

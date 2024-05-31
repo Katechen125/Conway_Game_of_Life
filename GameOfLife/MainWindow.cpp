@@ -6,6 +6,7 @@
 #include <random>
 #include "wx/numdlg.h"
 #include "wx/filedlg.h"
+#include <fstream>
 
 
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
@@ -122,10 +123,6 @@ int MainWindow::NeighborCount(int row, int column)
 {
 	int neighbor = 0;
 
-	if (GameBoard.size() == 0)
-	{
-		return;
-	}
 
 	for (int i = -1; i <= 1; ++i)
 	{
@@ -181,7 +178,7 @@ int MainWindow::NeighborCount(int row, int column)
 void MainWindow::RunNextGeneration()
 {
 	std::vector<std::vector<bool>> Sandbox(custom.gridSize, std::vector<bool>(custom.gridSize, false));
-;
+	;
 	Sandbox.resize(custom.gridSize);
 
 	for (int i = 0; i < custom.gridSize; i++)
@@ -321,7 +318,7 @@ void MainWindow::OnShowNeighborCount(wxCommandEvent& event)
 
 void MainWindow::OpenFile(wxCommandEvent& event)
 {
-	wxFileDialog openFile(this, " Open cell file ", " ", " ", " *.cells ", wxFD_OPEN);
+	wxFileDialog openFile(this, " Open cell file ", wxEmptyString, wxEmptyString, "Game of Life Files (*.cells) | *.cells ", wxFD_OPEN);
 
 	if (openFile.ShowModal() == wxID_CANCEL)
 	{
@@ -337,10 +334,11 @@ void MainWindow::OpenFile(wxCommandEvent& event)
 	GameBoard.clear();
 	GameBoard.resize(0);
 
-	std::string buffer;
-	std::ifstream file;
+	std::string buffer;	
 	int index = 0;
+	std::ifstream file;
 	file.open((std::string)openFile.GetPath());
+
 	if (file.is_open())
 	{
 		while (!file.eof())
@@ -448,7 +446,7 @@ void MainWindow::RefreshWindow()
 void MainWindow::CalculateNeighborCount()
 {
 
-	if (_Neighbors.size() == 0) 
+	if (_Neighbors.size() == 0)
 	{
 		return;
 	}
@@ -457,7 +455,7 @@ void MainWindow::CalculateNeighborCount()
 	{
 		for (int j = 0; j < custom.gridSize; j++)
 		{
-			_Neighbors[i][j] = NeighborCount(i,j);
+			_Neighbors[i][j] = NeighborCount(i, j);
 		}
 	}
 
@@ -488,7 +486,7 @@ void MainWindow::CalculateLivingCells()
 
 void MainWindow::Import(wxCommandEvent& event)
 {
-	wxFileDialog openFile(this, " Import cell file ", " ", " ", " *.cells ", wxFD_OPEN);
+	wxFileDialog openFile(this, " Import cell file ", wxEmptyString, wxEmptyString, "Game of Life Files (*.cells) | *.cells ", wxFD_OPEN);
 
 	if (openFile.ShowModal() == wxID_CANCEL)
 	{
@@ -542,7 +540,24 @@ void MainWindow::Import(wxCommandEvent& event)
 
 		file.close();
 
-		int maxWidth=
+		int maxWidth = 0;
+
+		for (size_t i = 0; i < GameBoard.size(); i++)
+		{
+			maxWidth = std::max(maxWidth, (int)GameBoard.size());
+		}
+
+		int center = (GameBoard[0].size() - maxWidth) / 2;
+
+		if (center > 0)
+		{
+			for (size_t i = 0; i < GameBoard.size(); i++)
+			{
+				GameBoard[i].resize(GameBoard[i].size() + center, ' ');
+				std::rotate(GameBoard[i].begin(), GameBoard[i].begin() + center, GameBoard[i].end());
+			}
+		}
+
 	}
 	event.Skip();
 
@@ -551,7 +566,7 @@ void MainWindow::Import(wxCommandEvent& event)
 void MainWindow::NormalSave(wxCommandEvent& event)
 {
 
-	wxFileDialog saveFile(this, " Save Game ", wxEmptyString, " ", "Game of Life files (*.cells) | *.cells ", wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+	wxFileDialog saveFile(this, " Save Game ", wxEmptyString, wxEmptyString, "Game of Life Files (*.cells) | *.cells ", wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
 
 	if (saveFile.ShowModal() == wxID_CANCEL)
 	{
@@ -603,7 +618,7 @@ void MainWindow::NormalSave(wxCommandEvent& event)
 
 void MainWindow::SaveAs(wxCommandEvent& event)
 {
-	wxFileDialog saveFile(this, " Save As Game ", filename, " ", "Game of Life files (*.cells) | *.cells ", wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+	wxFileDialog saveFile(this, " Save As Game ", filename, wxEmptyString, "Game of Life Files (*.cells) | *.cells ", wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
 
 	if (saveFile.ShowModal() == wxID_CANCEL)
 	{

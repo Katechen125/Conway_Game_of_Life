@@ -8,7 +8,7 @@ END_EVENT_TABLE()
 
 
 
-Configuration::Configuration(wxWindow* parent, Settings& customPanel) : wxDialog(parent, wxID_ANY, " Settings ", wxPoint(100, 100), wxSize(200, 200)), customPanelRef(customPanel)
+Configuration::Configuration(wxWindow* parent, Settings& customPanel) : wxDialog(parent, wxID_ANY, " Settings ", wxPoint(100, 100), wxSize(200, 200)), pParent(parent),customPanelRef(customPanel)
 {
 	wxBoxSizer* mainSizer = new wxBoxSizer (wxVERTICAL);
 	SetSizer(mainSizer);

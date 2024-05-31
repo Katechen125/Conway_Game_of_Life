@@ -12,7 +12,7 @@ wxEND_EVENT_TABLE()
 
 
 
-DrawingPanel::DrawingPanel(MainWindow* parent, std::vector<std::vector<bool>>& GameBoard, Settings& customPanel, std::vector<std::vector<int>>& Neighbor) : wxPanel(parent, wxID_ANY, wxPoint(0, 0), wxSize(30, 30)), GameBoardRef(GameBoard), customPanelRef(customPanel), NeighborRef(Neighbor)
+DrawingPanel::DrawingPanel(MainWindow* parent, std::vector<std::vector<bool>>& GameBoard, Settings& customPanel, std::vector<std::vector<int>>& Neighbor) : wxPanel(parent, wxID_ANY), pParent(parent), GameBoardRef(GameBoard), customPanelRef(customPanel), NeighborRef(Neighbor)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 	SetDoubleBuffered(true);
