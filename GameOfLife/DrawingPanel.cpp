@@ -38,7 +38,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 
 	int WidthPanel = grid.GetWidth();
 	int HeightPanel = grid.GetHeight();
-	
+
 	int cellWidth = 0;
 	int cellHeight = 0;
 
@@ -47,7 +47,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 		cellWidth = WidthPanel / customPanelRef.gridSize;
 		cellHeight = HeightPanel / customPanelRef.gridSize;
 	}
-	
+
 	int row = 0;
 	int column = 0;
 
@@ -57,7 +57,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& click)
 		column = PositionY / cellHeight;
 
 	}
-	
+
 
 	if (GameBoardRef[row][column])
 	{
@@ -83,8 +83,6 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 
 	if (!contextPtr) { return; }
 
-	contextPtr->SetPen(*wxBLACK);
-
 	wxSize window = GetSize();
 	int WidthPanel = window.GetWidth();
 	int HeightPanel = window.GetHeight();
@@ -96,9 +94,52 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	{
 		cellWidth = WidthPanel / customPanelRef.gridSize;
 		cellHeight = HeightPanel / customPanelRef.gridSize;
+
 	}
 
+	if (customPanelRef.ShowGrid())
+	{
+		contextPtr->SetPen(wxTransparentColor);
+	}
+
+	else
+	{
+
+		wxColor semiblack(0, 0, 0, 64);
+		contextPtr->SetPen(semiblack);
+
+	}
+
+
+	if (customPanelRef.ShowTenGrid())
+	{
+		int numLines = (customPanelRef.gridSize) / 10;
+
+		dc.SetPen(wxPen(*wxBLACK, 2));
+
+
+
+
+		for (int i = 0; i < numLines; i++)
+
+		{
+			int lineposition = (i + 1) * 10 * cellWidth;
+			wxPoint vStart(lineposition, 0);
+			wxPoint vEnd(lineposition, window.y);
+
+			dc.DrawLine(vStart, vEnd);
+
+			int lineposition1 = (i + 1) * 10 * cellHeight;
+			wxPoint hStart(0, lineposition1);
+			wxPoint hEnd(window.x, lineposition1);
+
+			dc.DrawLine(hStart, hEnd);
+
+		}
+
+	}
 	contextPtr->SetFont(wxFontInfo(10), *wxRED);
+
 
 	for (int i = 0; i < customPanelRef.gridSize; i++)
 	{

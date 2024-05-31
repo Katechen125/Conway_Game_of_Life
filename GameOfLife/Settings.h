@@ -20,6 +20,18 @@ public:
 	int miliSeconds = 50;
 	bool Neighborcount = false;
 	bool _finite = true;
+	bool showGrid = false;
+	bool showTenGrid = false;
+
+	bool ShowGrid() const
+	{
+		return showGrid;
+	}
+
+	bool ShowTenGrid() const
+	{
+		return showTenGrid;
+	}
 	
 	wxColor GetLivingColor() const
 	{

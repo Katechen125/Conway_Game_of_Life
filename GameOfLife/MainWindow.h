@@ -55,6 +55,10 @@ public:
 
 	void Torodial(wxCommandEvent& event);
 
+	void GridVisibility(wxCommandEvent& event);
+
+	void Ten(wxCommandEvent& event);
+
 	void OnSizeChange(wxSizeEvent&);
 
 	void RefreshItems();
@@ -98,6 +102,9 @@ private:
 
 	wxMenuItem* finite;
 	wxMenuItem* toroidal;
+
+	wxMenuItem* Visibility;
+	wxMenuItem* TenGrid;
 
 };
 

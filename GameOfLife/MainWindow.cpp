@@ -28,6 +28,8 @@ EVT_MENU(18850, MainWindow::Finite)
 EVT_MENU(18851, MainWindow::Torodial)
 EVT_MENU(12002, MainWindow::ResetSettings)
 EVT_MENU(12141, MainWindow::Import)
+EVT_MENU(12003, MainWindow::GridVisibility)
+EVT_MENU(12004, MainWindow::Ten)
 EVT_TIMER(24200, MainWindow::RunningTime)
 wxEND_EVENT_TABLE()
 
@@ -91,6 +93,15 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	toroidal = new wxMenuItem(view, 18851, " Torodial ", "", wxITEM_CHECK);
 	toroidal->SetCheckable(true);
 	view->Append(toroidal);
+
+    Visibility = new wxMenuItem(view, 12003, " Grid Visibility ", "", wxITEM_CHECK);
+	Visibility->SetCheckable(true);
+	view->Append(Visibility);
+
+	TenGrid = new wxMenuItem(view, 12004, " 10 x 10 Grid ", "", wxITEM_CHECK);
+	TenGrid->SetCheckable(true);
+	view->Append(TenGrid);
+
 	menuBar->Append(view, " View ");
 
 	RefreshItems();
@@ -427,6 +438,9 @@ void MainWindow::ResetSettings(wxCommandEvent& event)
 	custom.deadCellColourGreen = 255;
 	custom.deadCellColourBlue = 255;
 	custom.deadCellColourAlpha = 255;
+	custom.showGrid = false;
+	custom.showTenGrid = false;
+
 	custom.SaveData();
 
 	event.Skip();
@@ -439,7 +453,6 @@ void MainWindow::RefreshWindow()
 	CalculateLivingCells();
 	UpdateStatusBar(livingCells);
 	Refresh();
-
 
 }
 
@@ -690,11 +703,27 @@ void MainWindow::Finite(wxCommandEvent& event)
 	event.Skip();
 }
 
+
 void MainWindow::Torodial(wxCommandEvent& event)
 {
 	custom._finite = false;
 	RefreshItems();
 
+
+	event.Skip();
+}
+
+
+void MainWindow::GridVisibility(wxCommandEvent& event)
+{
+	custom.showGrid = event.IsChecked();
+
+	event.Skip();
+}
+
+void MainWindow::Ten(wxCommandEvent& event)
+{
+	custom.showTenGrid = event.IsChecked();
 
 	event.Skip();
 }
