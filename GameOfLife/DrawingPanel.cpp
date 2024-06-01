@@ -105,8 +105,8 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	else
 	{
 
-		wxColor semiblack(0, 0, 0, 64);
-		contextPtr->SetPen(semiblack);
+	
+		contextPtr->SetPen(customPanelRef.GetGridColor());
 
 	}
 
@@ -115,9 +115,9 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	{
 		int numLines = (customPanelRef.gridSize) / 10;
 
-		dc.SetPen(wxPen(*wxBLACK, 2));
+		wxColor newColor = customPanelRef.GetTenGridColor();
 
-
+		dc.SetPen(wxPen(newColor, 5));
 
 
 		for (int i = 0; i < numLines; i++)
@@ -139,6 +139,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 
 	}
 	contextPtr->SetFont(wxFontInfo(10), *wxRED);
+
 
 
 	for (int i = 0; i < customPanelRef.gridSize; i++)
@@ -173,8 +174,57 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 				contextPtr->DrawText(cellText, x + cellWidth / 2 - textWidth / 2, y + cellHeight / 2 - textHeight / 2);
 			}
 
+
 		}
 	}
+
+
+	if (customPanelRef.ShowHUD())
+	{
+		contextPtr->SetFont(wxFontInfo(16), *wxRED);
+
+		double textX, textY;
+
+		int Universe = customPanelRef.gridSize;
+
+		wxString gen = "Generation: " + std::to_string(pParent->generation);
+
+		contextPtr->GetTextExtent(gen, &textX, &textY);
+
+		contextPtr->DrawText(gen, 12, HeightPanel - textY - 70);
+
+
+		wxString livingCell = "Living Cells: " + std::to_string(pParent->livingCells);
+
+		contextPtr->GetTextExtent(livingCell, &textX, &textY);
+
+		contextPtr->DrawText(livingCell, 12, HeightPanel - textY - 50);
+
+		if (customPanelRef.ShowFinite() == true)
+		{
+			wxString finite = " Boundary Type: Finite";
+
+			contextPtr->GetTextExtent(finite, &textX, &textY);
+
+			contextPtr->DrawText(finite, 10, HeightPanel - textY - 30);
+		}
+
+		else
+		{
+			wxString finite = " Boundary Type: Toroidal";
+
+			contextPtr->GetTextExtent(finite, &textX, &textY);
+
+			contextPtr->DrawText(finite, 10, HeightPanel - textY - 30);
+		}
+		wxString HUDtext = " Universe Size: " + std::to_string(Universe) + " x " + std::to_string(Universe);
+
+
+		contextPtr->GetTextExtent(HUDtext, &textX, &textY);
+
+		contextPtr->DrawText(HUDtext, 10, HeightPanel - textY - 10);
+	}
+
 
 	delete contextPtr;
 }

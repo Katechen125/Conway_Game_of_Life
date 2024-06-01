@@ -21,6 +21,7 @@ public:
 
 	void OnMouseUp(wxMouseEvent& click);
 
+
 	wxDECLARE_EVENT_TABLE();
 
 private:

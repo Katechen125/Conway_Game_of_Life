@@ -15,6 +15,14 @@ public:
 	unsigned int deadCellColourGreen = 255;
 	unsigned int deadCellColourBlue = 255;
 	unsigned int deadCellColourAlpha = 255;
+	unsigned int GridColorRed =0;
+	unsigned int GridColorGreen = 0;
+	unsigned int GridColorBlue = 0;
+	unsigned int GridColorAlpha = 64;
+	unsigned int TenGridColorRed = 0;
+	unsigned int TenGridColorGreen = 0;
+	unsigned int TenGridColorBlue = 0;
+	unsigned int TenGridColorAlpha = 0;
 	
 	int gridSize = 15;
 	int miliSeconds = 50;
@@ -22,6 +30,12 @@ public:
 	bool _finite = true;
 	bool showGrid = false;
 	bool showTenGrid = false;
+	bool HUD = false;
+
+	bool ShowHUD()const
+	{
+		return HUD;
+	}
 
 	bool ShowGrid() const
 	{
@@ -33,6 +47,10 @@ public:
 		return showTenGrid;
 	}
 	
+	bool ShowFinite() const
+	{
+		return _finite;
+	}
 	wxColor GetLivingColor() const
 	{
 		wxColor newColor(livingCellRed,livingCellGreen,livingCellBlue,livingCellAlpha);
@@ -46,6 +64,36 @@ public:
 		livingCellGreen = newColor.GetGreen();
 		livingCellBlue = newColor.GetBlue();
 		livingCellAlpha = newColor.GetAlpha();
+	}
+
+	wxColor GetGridColor() const
+	{
+		wxColor newColor(GridColorRed, GridColorGreen, GridColorBlue, GridColorAlpha);
+		return newColor;
+
+	}
+
+	void SetGridColor(wxColor newColor)
+	{
+		GridColorRed = newColor.GetRed();
+		GridColorGreen = newColor.GetGreen();
+		GridColorBlue = newColor.GetBlue();
+		GridColorAlpha = newColor.GetAlpha();
+	}
+
+	wxColor GetTenGridColor() const
+	{
+		wxColor newColor(TenGridColorRed, TenGridColorGreen, TenGridColorBlue, TenGridColorAlpha);
+		return newColor;
+
+	}
+
+	void SetTenGridColor(wxColor newColor)
+	{
+		TenGridColorRed = newColor.GetRed();
+		TenGridColorGreen = newColor.GetGreen();
+		TenGridColorBlue = newColor.GetBlue();
+		TenGridColorAlpha = newColor.GetAlpha();
 	}
 
 	void SetGridSize(int newSize)

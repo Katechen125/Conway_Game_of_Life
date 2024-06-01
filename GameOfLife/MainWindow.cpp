@@ -30,6 +30,7 @@ EVT_MENU(12002, MainWindow::ResetSettings)
 EVT_MENU(12141, MainWindow::Import)
 EVT_MENU(12003, MainWindow::GridVisibility)
 EVT_MENU(12004, MainWindow::Ten)
+EVT_MENU(12005, MainWindow::ShowHud)
 EVT_TIMER(24200, MainWindow::RunningTime)
 wxEND_EVENT_TABLE()
 
@@ -94,13 +95,17 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, " Game of Life ", wxPoint(
 	toroidal->SetCheckable(true);
 	view->Append(toroidal);
 
-    Visibility = new wxMenuItem(view, 12003, " Grid Visibility ", "", wxITEM_CHECK);
+	Visibility = new wxMenuItem(view, 12003, " Grid Visibility ", "", wxITEM_CHECK);
 	Visibility->SetCheckable(true);
 	view->Append(Visibility);
 
 	TenGrid = new wxMenuItem(view, 12004, " 10 x 10 Grid ", "", wxITEM_CHECK);
 	TenGrid->SetCheckable(true);
 	view->Append(TenGrid);
+
+	HUD = new wxMenuItem(view, 12005, " HUD ", "", wxITEM_CHECK);
+	HUD->SetCheckable(true);
+	view->Append(HUD);
 
 	menuBar->Append(view, " View ");
 
@@ -329,14 +334,14 @@ void MainWindow::OnShowNeighborCount(wxCommandEvent& event)
 
 void MainWindow::OpenFile(wxCommandEvent& event)
 {
-	wxFileDialog openFile(this, " Open cell file ", wxEmptyString, wxEmptyString, "Game of Life Files (*.cells) | *.cells ", wxFD_OPEN);
+	wxFileDialog openFile(this, " Save Game ", wxEmptyString, wxEmptyString, "Game of Life Files (*.cells) | *.cells ", wxFD_OPEN);
 
 	if (openFile.ShowModal() == wxID_CANCEL)
 	{
 		return;
 	}
 
-	for (size_t i = 0; i < GameBoard.size(); i++)
+	for (int i = 0; i < GameBoard.size(); i++)
 	{
 		GameBoard[i].clear();
 		GameBoard[i].resize(0);
@@ -345,29 +350,29 @@ void MainWindow::OpenFile(wxCommandEvent& event)
 	GameBoard.clear();
 	GameBoard.resize(0);
 
-	std::string buffer;	
-	int index = 0;
+	std::string buffer;
 	std::ifstream file;
+	int index = 0;
+
 	file.open((std::string)openFile.GetPath());
 
 	if (file.is_open())
 	{
+
 		while (!file.eof())
 		{
 			std::getline(file, buffer);
-			if (buffer.size() == 0)
+			if (buffer.size()==0)
 			{
 				break;
 			}
 			if (GameBoard.size() == 0)
 			{
 				GameBoard.resize(buffer.size());
-
 			}
 
 			GameBoard[index].resize(buffer.size());
-
-			for (size_t i = 0; i < buffer.size(); i++)
+			for (int i = 0; i < buffer.size(); i++)
 			{
 				if (buffer[i] == '*')
 				{
@@ -375,13 +380,12 @@ void MainWindow::OpenFile(wxCommandEvent& event)
 				}
 				else
 				{
-					GameBoard[index][i] = false;
+					GameBoard[index][i] == false;
 				}
+
+				index++;
 			}
-
-			index++;
 		}
-
 		file.close();
 	}
 	event.Skip();
@@ -440,6 +444,15 @@ void MainWindow::ResetSettings(wxCommandEvent& event)
 	custom.deadCellColourAlpha = 255;
 	custom.showGrid = false;
 	custom.showTenGrid = false;
+	custom.HUD = false;
+	custom.GridColorRed = 0;
+	custom.GridColorGreen = 0;
+	custom.GridColorBlue = 0;
+	custom.GridColorAlpha = 64;	
+	custom.TenGridColorRed = 0;
+	custom.TenGridColorGreen = 0;
+	custom.TenGridColorBlue = 0;
+	custom.TenGridColorAlpha = 0;
 
 	custom.SaveData();
 
@@ -572,6 +585,14 @@ void MainWindow::Import(wxCommandEvent& event)
 		}
 
 	}
+	event.Skip();
+
+}
+
+void MainWindow::ShowHud(wxCommandEvent& event)
+{
+	custom.HUD = event.IsChecked();
+
 	event.Skip();
 
 }

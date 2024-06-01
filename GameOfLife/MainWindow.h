@@ -73,6 +73,12 @@ public:
 
 	void Import(wxCommandEvent& event);
 
+	void ShowHud(wxCommandEvent& event);
+
+	int generation = 0;
+	int livingCells = 0;
+
+
 	wxDECLARE_EVENT_TABLE();
 
 
@@ -95,9 +101,6 @@ private:
 	Configuration* customSettings;
 	Settings custom;
 
-	int generation = 0;
-	int livingCells = 0;
-
 	wxStatusBar* Status;
 
 	wxMenuItem* finite;
@@ -105,6 +108,6 @@ private:
 
 	wxMenuItem* Visibility;
 	wxMenuItem* TenGrid;
-
+	wxMenuItem* HUD;
 };
 
