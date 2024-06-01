@@ -115,9 +115,8 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	{
 		int numLines = (customPanelRef.gridSize) / 10;
 
-		wxColor newColor = customPanelRef.GetTenGridColor();
 
-		dc.SetPen(wxPen(newColor, 5));
+		dc.SetPen(wxPen(*wxBLACK, 2));
 
 
 		for (int i = 0; i < numLines; i++)

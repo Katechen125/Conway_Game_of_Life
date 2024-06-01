@@ -449,11 +449,6 @@ void MainWindow::ResetSettings(wxCommandEvent& event)
 	custom.GridColorGreen = 0;
 	custom.GridColorBlue = 0;
 	custom.GridColorAlpha = 64;	
-	custom.TenGridColorRed = 0;
-	custom.TenGridColorGreen = 0;
-	custom.TenGridColorBlue = 0;
-	custom.TenGridColorAlpha = 0;
-
 	custom.SaveData();
 
 	event.Skip();

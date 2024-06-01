@@ -16,7 +16,6 @@ private:
 	wxColourPickerCtrl* livingCellNewColor = nullptr;
 	wxColourPickerCtrl* deadCellColor = nullptr;
 	wxColourPickerCtrl* GridColor = nullptr;
-	wxColourPickerCtrl* TenGridColor = nullptr;
 	wxWindow* pParent = nullptr;
 
 	void OKButton(wxCommandEvent& command);

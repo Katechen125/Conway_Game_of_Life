@@ -19,10 +19,7 @@ public:
 	unsigned int GridColorGreen = 0;
 	unsigned int GridColorBlue = 0;
 	unsigned int GridColorAlpha = 64;
-	unsigned int TenGridColorRed = 0;
-	unsigned int TenGridColorGreen = 0;
-	unsigned int TenGridColorBlue = 0;
-	unsigned int TenGridColorAlpha = 0;
+
 	
 	int gridSize = 15;
 	int miliSeconds = 50;
@@ -81,20 +78,6 @@ public:
 		GridColorAlpha = newColor.GetAlpha();
 	}
 
-	wxColor GetTenGridColor() const
-	{
-		wxColor newColor(TenGridColorRed, TenGridColorGreen, TenGridColorBlue, TenGridColorAlpha);
-		return newColor;
-
-	}
-
-	void SetTenGridColor(wxColor newColor)
-	{
-		TenGridColorRed = newColor.GetRed();
-		TenGridColorGreen = newColor.GetGreen();
-		TenGridColorBlue = newColor.GetBlue();
-		TenGridColorAlpha = newColor.GetAlpha();
-	}
 
 	void SetGridSize(int newSize)
 	{

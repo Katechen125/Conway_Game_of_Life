@@ -18,14 +18,13 @@ Configuration::Configuration(wxWindow* parent, Settings& customPanel) : wxDialog
 	wxBoxSizer* Spinsizer1 = new wxBoxSizer(wxHORIZONTAL);
 	wxBoxSizer* Colorsizer1 = new wxBoxSizer(wxHORIZONTAL);
 	wxBoxSizer* Colorsizer2 = new wxBoxSizer(wxHORIZONTAL);
-	wxBoxSizer* Colorsizer3 = new wxBoxSizer(wxHORIZONTAL);
+
 
 	SizeSpin = new wxSpinCtrl(this, wxID_ANY);
 	TimeSpin = new wxSpinCtrl(this, wxID_ANY);
     livingCellNewColor = new wxColourPickerCtrl(this, wxID_ANY);
 	deadCellColor = new wxColourPickerCtrl(this, wxID_ANY);
 	GridColor= new wxColourPickerCtrl(this, wxID_ANY);
-	TenGridColor=new wxColourPickerCtrl(this, wxID_ANY);
 
 	wxStaticText* SizeSpinLabel = new wxStaticText(this, wxID_ANY, " Grid Size: ");
 	SizeSpinLabel->SetMinSize(wxSize(75, 15));
@@ -37,8 +36,6 @@ Configuration::Configuration(wxWindow* parent, Settings& customPanel) : wxDialog
 	SizeColorDeadLabel->SetMinSize(wxSize(75, 15));
 	wxStaticText* SizeColorGridLabel = new wxStaticText(this, wxID_ANY, " Grid Color: ");
 	SizeColorGridLabel->SetMinSize(wxSize(75, 15));
-	wxStaticText* SizeColorTenGridLabel = new wxStaticText(this, wxID_ANY, " 10 x 10 Color: ");
-	SizeColorTenGridLabel->SetMinSize(wxSize(75, 15));
 
 
 	Spinsizer->Add(SizeSpinLabel);
@@ -51,15 +48,13 @@ Configuration::Configuration(wxWindow* parent, Settings& customPanel) : wxDialog
 	Colorsizer1->Add(deadCellColor);
 	Colorsizer2->Add(SizeColorGridLabel);
 	Colorsizer2->Add(GridColor);
-	Colorsizer3->Add(SizeColorTenGridLabel);
-	Colorsizer3->Add(TenGridColor);
 	mainSizer->AddSpacer(10);
 	mainSizer->Add(Spinsizer);
 	mainSizer->Add(Spinsizer1);
 	mainSizer->Add(Colorsizer);
 	mainSizer->Add(Colorsizer1);
 	mainSizer->Add(Colorsizer2);
-	mainSizer->Add(Colorsizer3);
+
 
 	wxSizer* buttons = CreateButtonSizer(wxOK | wxCANCEL);
 	mainSizer->Add(buttons);
@@ -74,7 +69,6 @@ void Configuration::OKButton(wxCommandEvent& command)
 	customPanelRef.SetLivingColor(livingCellNewColor->GetColour());
 	customPanelRef.SetdeadCellcolour(deadCellColor->GetColour());
 	customPanelRef.SetGridColor(GridColor->GetColour());
-	customPanelRef.SetTenGridColor(TenGridColor->GetColour());
 
 	EndModal(wxID_OK);
 
