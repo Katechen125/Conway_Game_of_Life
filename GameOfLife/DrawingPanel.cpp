@@ -90,6 +90,8 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 	int cellWidth = 0;
 	int cellHeight = 0;
 
+
+
 	if (customPanelRef.gridSize > 0)
 	{
 		cellWidth = WidthPanel / customPanelRef.gridSize;
@@ -137,9 +139,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& paint)
 		}
 
 	}
+	
 	contextPtr->SetFont(wxFontInfo(10), *wxRED);
 
-
+	
 
 	for (int i = 0; i < customPanelRef.gridSize; i++)
 	{
