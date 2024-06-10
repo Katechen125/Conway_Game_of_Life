@@ -11,6 +11,7 @@ END_EVENT_TABLE()
 
 Configuration::Configuration(wxWindow* parent, Settings& customPanel) : wxDialog(parent, wxID_ANY, " Settings ", wxPoint(100, 100), wxSize(220, 225)), pParent(parent),customPanelRef(customPanel)
 {
+
 	wxBoxSizer* mainSizer = new wxBoxSizer (wxVERTICAL);
 	SetSizer(mainSizer);
 	wxBoxSizer* Spinsizer = new wxBoxSizer(wxHORIZONTAL);
@@ -25,6 +26,13 @@ Configuration::Configuration(wxWindow* parent, Settings& customPanel) : wxDialog
     livingCellNewColor = new wxColourPickerCtrl(this, wxID_ANY);
 	deadCellColor = new wxColourPickerCtrl(this, wxID_ANY);
 	GridColor= new wxColourPickerCtrl(this, wxID_ANY);
+
+	SizeSpin->SetValue(customPanel.gridSize);
+	TimeSpin->SetValue(customPanel.miliSeconds);
+	livingCellNewColor->SetColour(customPanel.GetLivingColor());
+	deadCellColor->SetColour(customPanel.GetDeadColor());
+	GridColor->SetColour(customPanel.GetGridColor());
+
 
 	wxStaticText* SizeSpinLabel = new wxStaticText(this, wxID_ANY, " Grid Size: ");
 	SizeSpinLabel->SetMinSize(wxSize(75, 15));
